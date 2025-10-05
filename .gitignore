@@ -1,5 +1,5 @@
-AGENTS.mdnode_modules/
-dist/
-.DS_Store
-coverage/
 *.log
+coverage/
+dist/
+AGENTS.mdnode_modules/
+.DS_Store
