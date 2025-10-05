@@ -1,0 +1,5 @@
+AGENTS.mdnode_modules/
+dist/
+.DS_Store
+coverage/
+*.log
