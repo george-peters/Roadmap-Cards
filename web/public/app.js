@@ -24,6 +24,15 @@ function render(){
     addCard.onclick=()=>{ if(!newInput.value.trim()) return; l.cards.push(newInput.value); newInput.value=''; save(); render(); }
     lane.append(newInput, addCard)
     l.cards.forEach((c,i)=> lane.append(Card(l,i)))
+    const tools = el('div');
+    const del = el('button',{textContent:'Clear lane'});
+    del.onclick=()=>{ l.cards=[]; save(); render(); };
+    const exp = el('button',{textContent:'Export JSON'});
+    exp.onclick=()=>{ navigator.clipboard.writeText(JSON.stringify(l)).catch(()=>{}); };
+    const imp = el('button',{textContent:'Import JSON'});
+    imp.onclick=()=>{ const raw=prompt('Paste lane JSON'); if(!raw) return; try{ const obj=JSON.parse(raw); l.title=obj.title||l.title; l.cards=Array.isArray(obj.cards)?obj.cards:l.cards; save(); render(); }catch(e){} };
+    tools.append(del,exp,imp);
+    lane.append(tools);
     lane.ondragover = (e)=> e.preventDefault()
     lane.ondrop = (e)=>{
       const from = e.dataTransfer.getData('from');
