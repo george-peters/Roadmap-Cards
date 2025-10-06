@@ -48,7 +48,7 @@ function Card(lane, index){
   const d = el('div',{className:'card', draggable:true, textContent: state.lanes.find(x=>x.id===lane).cards[index]})
   d.ondragstart = (e)=>{ d.classList.add('drag'); e.dataTransfer.setData('from', lane); e.dataTransfer.setData('index', index+''); }
   d.ondragend = ()=> d.classList.remove('drag')
-  d.ondblclick = ()=>{ const l = state.lanes.find(x=>x.id===lane); const v = prompt('Edit card', l.cards[index]); if(v===null) return; l.cards[index]=v; save(); render(); }
+  d.ondblclick = ()=>{ const l = state.lanes.find(x=>x.id===lane); const v = prompt('Edit card', l.cards[index]); if(v===null) return; if(v===''){ l.cards.splice(index,1); } else { l.cards[index]=v; } save(); render(); }
   return d
 }
 
