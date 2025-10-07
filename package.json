@@ -2,6 +2,7 @@
   "name": "roadmap-cards",
   "private": true,
   "scripts": {
-    "start": "http-server web/public -c-1"
+    "start": "http-server web/public -c-1",
+    "test": "node tests/smoke.test.js"
   }
 }
